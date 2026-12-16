@@ -1,0 +1,615 @@
+<!DOCTYPE html>  
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hyperliquid: An Investor's Breakdown — LongHash Ventures</title>
+  <meta name="description" content="Watch our research breakdown on Hyperliquid — where institutional capital is flowing in DeFi, and what most allocators are missing." />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Google Fonts: Press Start 2P (pixel headline) + Nunito Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- ═══════════════════════════════════════════════
+       GA4 — replace G-XXXXXXXXXX with your Measurement ID
+       or remove this block if not using Google Analytics
+  ══════════════════════════════════════════════════ -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Brand tokens ── */
+    :root {
+      --ink:     #1E1E41;
+      --accent:  #E61D78;
+      --bg:      #FFFFFF;
+      --muted:   #6B6B8A;
+      --border:  #E2E2EE;
+      --pill-bg: #F4F4FA;
+    }
+
+    /* ── Base ── */
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    header {
+      padding: 28px 40px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+    }
+    .logo img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    /* ── Main layout ── */
+    main { flex: 1; }
+
+    /* ── Hero ── */
+    .hero {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 64px 24px 48px;
+      text-align: left;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: var(--pill-bg);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 28px;
+      max-width: 600px;
+      letter-spacing: -0.5px;
+    }
+    h1 em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    /* ── Bullets ── */
+    .takeaways {
+      list-style: none;
+      margin-bottom: 40px;
+    }
+    .takeaways li {
+      display: flex;
+      gap: 12px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .takeaways li:first-child { border-top: 1px solid var(--border); }
+    .takeaways li::before {
+      content: "▸";
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── Form card ── */
+    .form-card {
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 32px;
+      margin-bottom: 20px;
+    }
+    .form-card h2 {
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--ink);
+    }
+
+    .field { margin-bottom: 18px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+      letter-spacing: 0.2px;
+    }
+    .field .optional {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .field input[type="email"],
+    .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+      transition: border-color 0.15s;
+      appearance: none;
+    }
+    .field input[type="email"]:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(230,29,120,0.10);
+    }
+    .field input.error { border-color: #e53e3e; }
+    .field .error-msg {
+      color: #e53e3e;
+      font-size: 12px;
+      margin-top: 4px;
+      display: none;
+    }
+    .field .error-msg.visible { display: block; }
+
+    /* Checkboxes */
+    .checkbox-field {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .checkbox-field input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    .checkbox-field label {
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.5;
+      cursor: pointer;
+    }
+
+    /* US eligibility row */
+    .us-row { display: none; }
+    .us-row.visible { display: block; }
+
+    /* Submit button */
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn-submit:hover { opacity: 0.9; }
+    .btn-submit:active { transform: scale(0.99); }
+    .btn-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .form-microcopy {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* Adviser/strategy line */
+    .adviser-line {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Thank-you / video panel ── */
+    #thank-you {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+    #thank-you.visible { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .ty-header {
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+    }
+    .ty-header .check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      background: var(--accent);
+      border-radius: 50%;
+      color: #fff;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+    .ty-header h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .ty-header p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .ty-header p strong { color: var(--ink); }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 24px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .disclaimer {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .disclaimer h3 {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .disclaimer p { margin-bottom: 10px; }
+    .footer-brand {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .footer-brand a { color: var(--muted); text-decoration: none; }
+    .footer-brand a:hover { color: var(--accent); }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      header { padding: 20px; }
+      .hero { padding: 40px 20px 32px; }
+      .form-card { padding: 24px 18px; }
+      h1 { font-size: 14px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── Header ── -->
+  <header>
+    <a class="logo" href="https://longhash.vc">
+      <img src="logo.png" alt="LongHash Ventures" />
+    </a>
+  </header>
+
+  <!-- ── Main ── -->
+  <main>
+    <div class="hero">
+
+      <span class="eyebrow">Webinar Recording</span>
+
+      <h1>Hyperliquid: An <em>Investor's</em> Breakdown</h1>
+
+      <!-- TODO: Replace with 2–3 finalized takeaway bullets (Fund unnamed) -->
+      <ul class="takeaways">
+        <li>Where real on-chain revenue is being generated in DeFi — and why Hyperliquid's architecture is structurally different from its predecessors</li>
+        <li>How institutional capital is actually positioning in the Crypto×AI / DeFi convergence, and what most allocators are still underweighting</li>
+        <li>The frameworks LongHash uses to evaluate DeFi primitives for long-term capital allocation — not just narrative cycles</li>
+      </ul>
+
+      <!-- ── Gate form (hidden after submit) ── -->
+      <div id="gate-form">
+        <div class="form-card">
+          <h2>Get the full recording</h2>
+
+          <form id="webinar-form" novalidate>
+
+            <!-- Work email (required) -->
+            <div class="field">
+              <label for="email">Work email <span style="color:var(--accent)">*</span></label>
+              <input type="email" id="email" name="email" placeholder="you@firm.com" autocomplete="email" />
+              <div class="error-msg" id="email-error">Please enter a valid work email.</div>
+            </div>
+
+            <!-- Investor type (optional) -->
+            <div class="field">
+              <label for="investor-type">Which best describes you? <span class="optional">(optional)</span></label>
+              <select id="investor-type" name="investor_type">
+                <option value="">— select —</option>
+                <option value="individual">Individual investor</option>
+                <option value="family_office">Family office</option>
+                <option value="institutional">Institutional investor</option>
+                <option value="fund_of_funds">Fund-of-funds</option>
+                <option value="advisor">Advisor / consultant</option>
+                <option value="insights">Just here for the insights</option>
+              </select>
+            </div>
+
+            <!-- US eligibility (shown when investor type is investor/FO/inst/FoF) -->
+            <div class="field us-row" id="us-eligibility-row">
+              <label for="accredited">Are you an accredited investor and qualified purchaser? <span class="optional">(optional)</span></label>
+              <select id="accredited" name="accredited_investor">
+                <option value="">— select —</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+                <option value="unsure">Unsure</option>
+              </select>
+            </div>
+
+            <!-- Research opt-in (optional) -->
+            <div class="checkbox-field" style="margin-top:8px; margin-bottom:10px;">
+              <input type="checkbox" id="opt-in" name="opt_in_research" value="yes" />
+              <label for="opt-in">Keep me informed about LongHash's research and investment strategies.</label>
+            </div>
+
+            <!-- Fund interest signal (compliant — adviser/strategy framing, no fund named) -->
+            <div class="checkbox-field" style="margin-bottom:20px;">
+              <input type="checkbox" id="fund-interest" name="fund_interest" value="yes" />
+              <label for="fund-interest">I'm interested in learning more about LongHash's investment approach and allocation strategies as a potential investor.</label>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submit-btn">Send me the recording →</button>
+            <p class="form-microcopy">We'll show it to you right here — no spam, unsubscribe anytime.</p>
+
+          </form>
+        </div>
+
+        <p class="adviser-line">
+          LongHash is a crypto-native investment manager researching Crypto×AI, DeFi, and digital-asset infrastructure.
+          Tell us above if you'd like our research and strategy updates.
+        </p>
+      </div>
+
+      <!-- ── Post-submit: video + thank-you ── -->
+      <div id="thank-you">
+        <div class="ty-header">
+          <div class="check">✓</div>
+          <h2>Here's your recording.</h2>
+          <p>We've also noted <strong id="confirmed-email"></strong> — expect occasional research and thesis updates from us. Unsubscribe anytime.</p>
+        </div>
+        <div class="video-wrapper">
+          <iframe
+            id="yt-embed"
+            src=""
+            title="Hyperliquid: An Investor's Breakdown — LongHash Ventures"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+
+    </div><!-- /hero -->
+  </main>
+
+  <!-- ── Footer / disclaimer ── -->
+  <footer>
+    <div class="disclaimer">
+      <h3>Legal disclaimer</h3>
+      <p><strong>Informational only — not an offer.</strong> This page and the webinar, research, and materials accessible through it are provided by LongHash for general informational and educational purposes only. They do not constitute, and should not be construed as, an offer to sell or a solicitation of an offer to buy any security, fund interest, or other investment product, nor as investment, legal, tax, or accounting advice or a recommendation to enter into any transaction.</p>
+      <p><strong>No fund is being offered here.</strong> Nothing on this page refers or relates to any specific fund, and no fund interests are being offered or sold through this page. Any offering of fund interests is made solely by private placement to eligible investors pursuant to definitive offering documents, and only where lawful.</p>
+      <p><strong>Eligibility.</strong> Any such offering is limited to investors who qualify as "accredited investors" and "qualified purchasers" (or the applicable standard in their jurisdiction). Accessing this content does not create any advisory, investor, or other relationship with LongHash, and does not entitle you to any investment opportunity.</p>
+      <p><strong>No reliance; forward-looking statements.</strong> Information may not be current, complete, or accurate, and is subject to change without notice. Any views are LongHash's own as of the date given. Past performance is not indicative of, and is no guarantee of, future results. You should not rely on this content and should seek your own professional advice.</p>
+      <p><strong>Jurisdiction.</strong> This content is not directed at, and is not intended for, any person in any jurisdiction where its publication or availability would be unlawful. It does not constitute an offer or solicitation in the United States or to any U.S. person.</p>
+      <p><strong>Consent.</strong> By submitting your details, you consent to LongHash contacting you with related research and strategy updates. You can unsubscribe at any time. <a href="https://longhash.vc/privacy" style="color:var(--accent)">Privacy policy.</a></p>
+    </div>
+    <div class="footer-brand">
+      <span>© 2026 LongHash Ventures</span>
+      <span>
+        <a href="https://longhash.vc">longhash.vc</a> &nbsp;·&nbsp;
+        <a href="https://x.com/LongHashVC">@LongHashVC</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       CONFIG — fill these in before going live
+  ══════════════════════════════════════════════════════════════════ -->
+  <script>
+    const CONFIG = {
+      // HubSpot — Hyperliquid Webinar Gate form
+      HS_PORTAL_ID: 'YOUR_HUBSPOT_PORTAL_ID',
+      HS_FORM_GUID: 'YOUR_HUBSPOT_FORM_GUID',
+
+      // YouTube video ID (the part after youtu.be/)
+      YT_VIDEO_ID: 'YOUR_YOUTUBE_VIDEO_ID',
+
+      // GA4 measurement ID (replace above in the gtag script too)
+      GA_ID: 'G-XXXXXXXXXX',
+    };
+  </script>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       TRACKING — UTM capture + HubSpot + GA events
+  ══════════════════════════════════════════════════════════════════ -->
+  <script>
+    // ── Read UTM params from URL ──
+    function getUTMs() {
+      const p = new URLSearchParams(window.location.search);
+      return {
+        utm_source:   p.get('utm_source')   || '',
+        utm_medium:   p.get('utm_medium')   || '',
+        utm_campaign: p.get('utm_campaign') || '',
+        utm_content:  p.get('utm_content')  || '',
+        utm_term:     p.get('utm_term')     || '',
+      };
+    }
+
+    // ── GA4 helper (no-ops if gtag not loaded) ──
+    function trackEvent(name, params) {
+      if (typeof gtag === 'function') {
+        gtag('event', name, params || {});
+      }
+    }
+
+    // ── Track page view with source ──
+    (function() {
+      const utms = getUTMs();
+      trackEvent('webinar_page_view', {
+        event_category: 'gated_webinar',
+        utm_source: utms.utm_source || 'direct',
+      });
+    })();
+
+    // ── Show/hide US eligibility based on investor type ──
+    document.getElementById('investor-type').addEventListener('change', function() {
+      const investorTypes = ['individual', 'family_office', 'institutional', 'fund_of_funds', 'advisor'];
+      const usRow = document.getElementById('us-eligibility-row');
+      if (investorTypes.includes(this.value)) {
+        usRow.classList.add('visible');
+      } else {
+        usRow.classList.remove('visible');
+      }
+    });
+
+    // ── Form submission ──
+    document.getElementById('webinar-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const emailInput = document.getElementById('email');
+      const emailError = document.getElementById('email-error');
+      const submitBtn  = document.getElementById('submit-btn');
+      const email      = emailInput.value.trim();
+
+      // Basic email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      if (!emailRegex.test(email)) {
+        emailInput.classList.add('error');
+        emailError.classList.add('visible');
+        emailInput.focus();
+        return;
+      }
+      emailInput.classList.remove('error');
+      emailError.classList.remove('visible');
+
+      // Disable button + show loading state
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'One moment…';
+
+      const utms         = getUTMs();
+      const investorType = document.getElementById('investor-type').value;
+      const accredited   = document.getElementById('accredited').value;
+      const optIn        = document.getElementById('opt-in').checked;
+      const fundInterest = document.getElementById('fund-interest').checked;
+
+      // ── Submit to HubSpot Forms API ──
+      // Only passing email for now — investor_type, accredited_investor,
+      // opt_in_research, utm_* require custom contact properties to be
+      // created in HubSpot Settings > Properties first.
+      // All data is still captured via GA4 events below.
+      const hsPayload = {
+        fields: [
+          { name: 'email', value: email },
+        ],
+        context: {
+          pageUri:  window.location.href,
+          pageName: document.title,
+        },
+      };
+
+      const hsSubmit = async () => {
+        try {
+          const res = await fetch(
+            `https://api.hsforms.com/submissions/v3/integration/submit/${CONFIG.HS_PORTAL_ID}/${CONFIG.HS_FORM_GUID}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(hsPayload),
+            }
+          );
+          if (!res.ok) console.error('[HubSpot] Submission error:', res.status, await res.text());
+        } catch (err) {
+          console.error('[HubSpot] Network error:', err);
+        }
+      };
+
+      await hsSubmit();
+
+      // ── Fire GA4 conversion event ──
+      trackEvent('webinar_form_submit', {
+        event_category: 'gated_webinar',
+        event_label: email,
+        utm_source:   utms.utm_source   || 'direct',
+        utm_medium:   utms.utm_medium   || '',
+        utm_campaign: utms.utm_campaign || '',
+        investor_type: investorType     || 'not_specified',
+        opt_in:        optIn,
+        fund_interest: fundInterest,
+      });
+
+      // ── Reveal thank-you + video ──
+      document.getElementById('gate-form').style.display  = 'none';
+      document.getElementById('confirmed-email').textContent = email;
+      document.getElementById('yt-embed').src =
+        `https://www.youtube.com/embed/${CONFIG.YT_VIDEO_ID}?autoplay=1&rel=0&modestbranding=1`;
+
+      const ty = document.getElementById('thank-you');
+      ty.classList.add('visible');
+      ty.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+
+</body>
+</html>
